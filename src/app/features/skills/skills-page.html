@@ -39,7 +39,11 @@
           <small class="field-error">Add instructions for the agent.</small>
         }
         <label class="failure-option"><input type="checkbox" formControlName="simulateFailure" /> Simulate a failed save</label>
-        <button class="primary-button save-button" type="submit" [disabled]="store.isSaving()">
+        <button
+          class="primary-button save-button"
+          type="submit"
+          [disabled]="store.isSaving() || !createForm.controls.name.value.trim() || !createForm.controls.instructions.value.trim()"
+        >
           @if (store.isSaving()) { <span class="small-spinner" aria-hidden="true"></span> Saving... } @else { <span aria-hidden="true">＋</span> Save skill }
         </button>
       </form>

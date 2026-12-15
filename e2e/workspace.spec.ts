@@ -17,10 +17,18 @@ test('submits a prompt and navigates to agent skills', async ({ page }) => {
 
 test('rolls back a failed optimistic skill save and can retry', async ({ page }) => {
   await page.goto('/skills');
+  const saveButton = page.getByRole('button', { name: 'Save skill' });
+  await expect(saveButton).toBeDisabled();
+
+  await page.getByLabel('Skill name').fill('   ');
+  await page.getByLabel('Instructions').fill('   ');
+  await expect(saveButton).toBeDisabled();
+
   await page.getByLabel('Skill name').fill('Executive briefing');
   await page.getByLabel('Instructions').fill('Lead with the decision and list key risks.');
+  await expect(saveButton).toBeEnabled();
   await page.getByLabel('Simulate a failed save').check();
-  await page.getByRole('button', { name: 'Save skill' }).click();
+  await saveButton.click();
 
   await expect(page.getByRole('heading', { name: 'Executive briefing' })).toBeVisible();
   await page.getByRole('button', { name: 'Retry save' }).click();
