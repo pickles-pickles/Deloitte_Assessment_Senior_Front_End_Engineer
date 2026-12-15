@@ -8,7 +8,7 @@ The supplied reference screens are included at the repository root: [Chat](figma
 
 ## Architecture
 
-- `src/app/features/chat` owns the chat view, `ChatStore`, and `MockChatService`; `features/skills` independently owns the configuration view, `SkillsStore`, and `SkillsApiService`.
+- `agent-workspace/src/app/features/chat` owns the chat view, `ChatStore`, and `MockChatService`; `features/skills` independently owns the configuration view, `SkillsStore`, and `SkillsApiService`.
 - Standalone feature components are lazy-loaded by the root router. The persistent shell, route navigation, toast host, and global visual tokens are shared.
 - `ChatStore` stores immutable messages and streaming state. The mock API emits typed text chunks through RxJS; the template tracks each message by its stable ID so token updates modify the existing assistant row rather than replacing DOM nodes.
 - The chat viewport follows streamed output while it is within 120 px of the bottom. Scrolling upward releases the pin; a “Latest response” control restores it.
@@ -25,30 +25,20 @@ For multimodal input, keep the current message discriminant and add typed conten
 Requires Node.js 20.19+ or 22.12+ and npm.
 
 ```powershell
+cd agent-workspace
 npm ci
 npm start
 ```
 
 Open `http://localhost:4200`. To inspect the state examples, open **Design system** and select Empty chat, AI is typing, or Response error.
 
-## Test Locally
-
-Requires Node.js 20.19+ or 22.12+ and npm.
-
-```powershell
-npm ci
-npx playwright install chromium
-npm run test:headless
-npm run e2e
-```
-
 ## Verification
 
 ```powershell
 cd agent-workspace
 npm run lint
-npx playwright install chromium
 npm test -- --watch=false --browsers=ChromeHeadless
+npx playwright install chromium
 npm run e2e
 npm run build
 ```

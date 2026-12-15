@@ -8,8 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "playwright test",
-    "test:headless": "node scripts/test-unit.mjs"
+    "e2e": "playwright test"
   },
   "prettier": {
     "printWidth": 100,
