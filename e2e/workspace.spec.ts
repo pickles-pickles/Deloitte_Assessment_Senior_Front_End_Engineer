@@ -31,8 +31,22 @@ test('rolls back a failed optimistic skill save and can retry', async ({ page })
   await saveButton.click();
 
   await expect(page.getByRole('heading', { name: 'Executive briefing' })).toBeVisible();
+  const errorToast = page.getByRole('alert').filter({ hasText: 'Skill wasn’t saved. Your changes are still in the form.' });
+  await expect(errorToast).toHaveCSS('background-color', 'rgb(255, 241, 241)');
+  await expect(errorToast).toHaveCSS('color', 'rgb(161, 38, 34)');
   await page.getByRole('button', { name: 'Retry save' }).click();
-  await expect(page.getByText('Executive briefing was added to your skills.')).toBeVisible();
+  const successToast = page.getByRole('status').filter({ hasText: 'Skill saved for this session.' });
+  await expect(successToast).toHaveCSS('background-color', 'rgb(238, 240, 255)');
+  await expect(successToast).toHaveCSS('color', 'rgb(79, 70, 229)');
+  const saveButtonBox = await saveButton.boundingBox();
+  const toastBox = await successToast.boundingBox();
+  const panelBox = await page.locator('.create-panel').boundingBox();
+  expect(saveButtonBox).not.toBeNull();
+  expect(toastBox).not.toBeNull();
+  expect(panelBox).not.toBeNull();
+  expect(toastBox!.y).toBeGreaterThan(saveButtonBox!.y + saveButtonBox!.height);
+  expect(toastBox!.x).toBeGreaterThanOrEqual(panelBox!.x);
+  expect(toastBox!.x + toastBox!.width).toBeLessThanOrEqual(panelBox!.x + panelBox!.width);
   await expect(page.getByText('3 active of 3')).toBeVisible();
 });
 

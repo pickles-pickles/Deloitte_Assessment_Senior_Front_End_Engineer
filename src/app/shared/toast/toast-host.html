@@ -1,5 +1,11 @@
 @if (toast.message(); as message) {
-  <div class="toast" role="status" aria-live="polite">
+  <div
+    class="toast"
+    [class.success]="message.tone === 'success'"
+    [class.error]="message.tone === 'error'"
+    [attr.role]="message.tone === 'error' ? 'alert' : 'status'"
+    [attr.aria-live]="message.tone === 'error' ? 'assertive' : 'polite'"
+  >
     <span>{{ message.text }}</span>
     @if (message.action && message.actionLabel) {
       <button type="button" (click)="message.action()">{{ message.actionLabel }}</button>

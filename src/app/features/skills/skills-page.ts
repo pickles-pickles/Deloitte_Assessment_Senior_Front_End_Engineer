@@ -1,12 +1,13 @@
 import { Component, effect, inject } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AgentSkill } from '../../core/agent.models';
+import { ToastHost } from '../../shared/toast/toast-host';
 import { ToastService } from '../../shared/toast/toast.service';
 import { SkillsStore } from './skills.store';
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ToastHost],
   templateUrl: './skills-page.html',
   styleUrl: './skills-page.scss',
 })
@@ -53,12 +54,12 @@ export class SkillsPage {
     this.store.saveSkill(skill, simulateFailure.value).subscribe((saved: AgentSkill | null) => {
       if (saved) {
         this.createForm.reset();
-        this.toast.show(`${saved.name} was added to your skills.`);
+        this.toast.show('Skill saved for this session.', undefined, undefined, 'success');
       } else {
-        this.toast.show('Save failed. Your skills were restored.', 'Retry save', () => {
+        this.toast.show('Skill wasn’t saved. Your changes are still in the form.', 'Retry save', () => {
           this.createForm.controls.simulateFailure.setValue(false);
           this.saveSkill();
-        });
+        }, 'error');
       }
     });
   }
