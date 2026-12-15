@@ -1,8 +1,8 @@
 .git
-agent-workspace/node_modules
-agent-workspace/dist
-agent-workspace/.angular
-agent-workspace/coverage
-agent-workspace/playwright-report
-agent-workspace/test-results
+./node_modules
+./dist
+./.angular
+./coverage
+./playwright-report
+./test-results
 *.pdf
