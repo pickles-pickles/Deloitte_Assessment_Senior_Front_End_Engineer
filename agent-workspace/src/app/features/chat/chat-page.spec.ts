@@ -1,0 +1,161 @@
+import { signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { ChatMessage } from '../../core/agent.models';
+import { ChatStore } from './chat.store';
+import { ChatPage } from './chat-page';
+
+describe('ChatPage auto-scroll', () => {
+  let fixture: ComponentFixture<ChatPage>;
+  let messages: ReturnType<typeof signal<readonly ChatMessage[]>>;
+  let isStreaming: ReturnType<typeof signal<boolean>>;
+  let viewport: HTMLElement;
+  let scrollHeight: number;
+  let scrollTop: number;
+  let scrollTopWrites: number;
+  let animationFrames: FrameRequestCallback[];
+
+  const runAnimationFrames = (): void => {
+    animationFrames.splice(0).forEach((callback) => callback(0));
+  };
+
+  const userMessage: ChatMessage = {
+    id: 'user-1', role: 'user', text: 'Summarize this report', status: 'complete', createdAt: 1,
+  };
+  const assistantMessage: ChatMessage = {
+    id: 'assistant-1', role: 'assistant', text: 'A streamed summary', status: 'streaming', createdAt: 1,
+  };
+
+  beforeEach(async () => {
+    messages = signal<readonly ChatMessage[]>([]);
+    isStreaming = signal(false);
+    const store = {
+      messages,
+      isStreaming,
+      sendPrompt: jasmine.createSpy('sendPrompt'),
+      retryMessage: jasmine.createSpy('retryMessage'),
+      reset: jasmine.createSpy('reset'),
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [ChatPage],
+      providers: [provideRouter([]), { provide: ChatStore, useValue: store }],
+    }).compileComponents();
+
+    animationFrames = [];
+    spyOn(window, 'requestAnimationFrame').and.callFake((callback: FrameRequestCallback) => {
+      animationFrames.push(callback);
+      return animationFrames.length;
+    });
+    spyOn(window, 'cancelAnimationFrame');
+
+    fixture = TestBed.createComponent(ChatPage);
+    fixture.detectChanges();
+    messages.set([userMessage, assistantMessage]);
+    isStreaming.set(true);
+    fixture.detectChanges();
+    viewport = fixture.nativeElement.querySelector('.conversation') as HTMLElement;
+    scrollHeight = 600;
+    scrollTop = 0;
+    scrollTopWrites = 0;
+    Object.defineProperty(viewport, 'scrollHeight', { configurable: true, get: () => scrollHeight });
+    Object.defineProperty(viewport, 'clientHeight', { configurable: true, value: 240 });
+    Object.defineProperty(viewport, 'scrollTop', {
+      configurable: true,
+      get: () => scrollTop,
+      set: (value: number) => {
+        scrollTop = Math.min(value, scrollHeight - 240);
+        scrollTopWrites += 1;
+      },
+    });
+    runAnimationFrames();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('pins to the bottom as streamed content grows', () => {
+    scrollHeight = 820;
+    messages.set([userMessage, { ...assistantMessage, text: 'A longer streamed summary' }]);
+    fixture.detectChanges();
+    runAnimationFrames();
+
+    expect(scrollHeight - viewport.scrollTop - viewport.clientHeight).toBe(0);
+    expect(fixture.nativeElement.querySelector('.jump-to-latest')).toBeNull();
+  });
+
+  it('pauses scrolling when the user reads older messages', () => {
+    viewport.scrollTop = 100;
+    viewport.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.jump-to-latest')).not.toBeNull();
+
+    const scrollTopBeforeChunk = viewport.scrollTop;
+    scrollHeight = 940;
+    messages.set([userMessage, { ...assistantMessage, text: 'More streamed content' }]);
+    fixture.detectChanges();
+    runAnimationFrames();
+
+    expect(viewport.scrollTop).toBe(scrollTopBeforeChunk);
+  });
+
+  it('does not jump to a newly appended message while the user is browsing older content', () => {
+    viewport.scrollTop = 100;
+    viewport.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    const scrollTopBeforeMessage = viewport.scrollTop;
+    scrollHeight = 920;
+    messages.set([
+      userMessage,
+      assistantMessage,
+      { id: 'user-2', role: 'user', text: 'A new prompt', status: 'complete', createdAt: 2 },
+    ]);
+    fixture.detectChanges();
+    runAnimationFrames();
+
+    expect(viewport.scrollTop).toBe(scrollTopBeforeMessage);
+    expect(fixture.nativeElement.querySelector('.jump-to-latest')).not.toBeNull();
+  });
+
+  it('avoids redundant scroll writes during multiple streamed updates', () => {
+    viewport.scrollTop = 100;
+    const writesBeforeChunks = scrollTopWrites;
+
+    messages.set([userMessage, { ...assistantMessage, text: 'First chunk' }]);
+    fixture.detectChanges();
+    messages.set([userMessage, { ...assistantMessage, text: 'First chunk and another' }]);
+    fixture.detectChanges();
+
+    runAnimationFrames();
+    expect(scrollHeight - viewport.scrollTop - viewport.clientHeight).toBe(0);
+    expect(scrollTopWrites - writesBeforeChunks).toBe(1);
+  });
+
+  it('resumes scrolling when manual scrolling returns within the bottom threshold', () => {
+    viewport.scrollTop = 100;
+    viewport.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    viewport.scrollTop = 320;
+    viewport.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    runAnimationFrames();
+
+    expect(fixture.nativeElement.querySelector('.jump-to-latest')).toBeNull();
+    expect(scrollHeight - viewport.scrollTop - viewport.clientHeight).toBe(0);
+  });
+
+  it('scrolls immediately and resumes following when Scroll to latest is clicked', () => {
+    viewport.scrollTop = 100;
+    viewport.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector('.jump-to-latest') as HTMLButtonElement;
+    expect(button.textContent).toContain('Scroll to latest');
+    button.click();
+    runAnimationFrames();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.jump-to-latest')).toBeNull();
+    expect(scrollHeight - viewport.scrollTop - viewport.clientHeight).toBe(0);
+    expect(fixture.nativeElement.querySelector('.jump-to-latest')).toBeNull();
+  });
+});

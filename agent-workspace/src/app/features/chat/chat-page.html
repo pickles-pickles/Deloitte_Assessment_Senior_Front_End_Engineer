@@ -32,7 +32,7 @@
       </div>
     </div>
     @if (!followsOutput()) {
-      <button class="jump-to-latest" type="button" (click)="followsOutput.set(true)">↓ Latest response</button>
+      <button class="jump-to-latest" type="button" (click)="scrollToLatest()">↓ Scroll to latest</button>
     }
   }
 

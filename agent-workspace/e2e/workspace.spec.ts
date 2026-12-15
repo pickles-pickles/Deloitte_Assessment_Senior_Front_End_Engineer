@@ -36,3 +36,57 @@ test('keeps primary navigation and new conversation available on mobile', async 
   await expect(page.getByRole('link', { name: 'Agent skills', exact: true })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Message the agent' })).toBeVisible();
 });
+
+test('scrolls the conversation when the mouse wheel is over a long chat bubble', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/chat?sample=typing');
+
+  const conversation = page.locator('.conversation');
+  const assistantBubble = page.locator('.message-row.from-assistant .message-bubble').last();
+  await expect(assistantBubble).toContainText('Here is a concise starting point', { timeout: 10_000 });
+  await expect(assistantBubble.locator('.typing-cursor')).toHaveCount(0, { timeout: 10_000 });
+  await assistantBubble.evaluate((element) => {
+    element.textContent = 'A long streamed response with readable content. '.repeat(240);
+  });
+
+  const initialMetrics = await conversation.evaluate((element) => ({
+    clientHeight: element.clientHeight,
+    scrollHeight: element.scrollHeight,
+    overflowY: getComputedStyle(element).overflowY,
+  }));
+  expect(initialMetrics.overflowY).toMatch(/auto|scroll/);
+  expect(initialMetrics.scrollHeight).toBeGreaterThan(initialMetrics.clientHeight);
+
+  await assistantBubble.hover();
+  await page.mouse.wheel(0, 420);
+  await expect.poll(() => conversation.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+});
+
+test('respects wheel scrolling during a long streamed response and resumes at bottom', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+
+  const prompt = `Review this background: ${'context details '.repeat(150)}`;
+  const conversation = page.locator('.conversation');
+  await page.getByRole('textbox', { name: 'Message the agent' }).fill(prompt);
+  await page.getByRole('button', { name: 'Send message' }).click();
+
+  const assistantBubble = page.locator('.message-row.from-assistant .message-bubble').last();
+  await expect(assistantBubble.locator('.typing-cursor')).toBeVisible();
+  await assistantBubble.hover();
+  await page.mouse.wheel(0, -360);
+  await expect(page.getByRole('button', { name: 'Scroll to latest' })).toBeVisible();
+  const pausedScrollTop = await conversation.evaluate((element) => element.scrollTop);
+  const textBeforeChunk = await assistantBubble.textContent();
+
+  await expect.poll(async () => (await assistantBubble.textContent())?.length ?? 0, { timeout: 3_000 })
+    .toBeGreaterThan((textBeforeChunk?.length ?? 0) + 100);
+  await expect.poll(() => conversation.evaluate((element) => element.scrollTop)).toBe(pausedScrollTop);
+
+  await conversation.hover();
+  await page.mouse.wheel(0, 4000);
+  await expect.poll(() => conversation.evaluate((element) =>
+    element.scrollHeight - element.scrollTop - element.clientHeight,
+  )).toBeLessThan(120);
+  await expect(page.getByRole('button', { name: 'Scroll to latest' })).toHaveCount(0);
+});

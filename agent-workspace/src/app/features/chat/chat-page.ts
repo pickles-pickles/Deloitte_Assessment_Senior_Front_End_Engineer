@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, effect, inject, signal } from '@angular/core';
+import { afterRenderEffect, Component, ElementRef, OnDestroy, ViewChild, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { ChatStore } from './chat.store';
@@ -11,7 +11,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './chat-page.html',
   styleUrl: './chat-page.scss',
 })
-export class ChatPage {
+export class ChatPage implements OnDestroy {
   protected readonly store = inject(ChatStore);
   protected readonly prompt = new FormControl('', { nonNullable: true });
   protected readonly hasPrompt = signal(false);
@@ -22,7 +22,7 @@ export class ChatPage {
     { title: 'Draft an action plan', detail: 'Turn ideas into next steps', icon: '☷' },
   ];
   @ViewChild('messageViewport') private messageViewport?: ElementRef<HTMLElement>;
-  private scrollFrame = 0;
+  private scrollFrame: number | null = null;
 
   constructor() {
     const route = inject(ActivatedRoute);
@@ -39,7 +39,7 @@ export class ChatPage {
       }
     });
 
-    effect(() => {
+    afterRenderEffect(() => {
       this.store.messages();
       this.store.isStreaming();
       if (this.followsOutput()) this.scheduleScroll();
@@ -71,7 +71,15 @@ export class ChatPage {
 
   protected updateScrollPosition(event: Event): void {
     const element = event.target as HTMLElement;
-    this.followsOutput.set(element.scrollHeight - element.scrollTop - element.clientHeight < 120);
+    const isAtBottom = element.scrollHeight - element.scrollTop - element.clientHeight < 120;
+    const wasFollowing = this.followsOutput();
+    this.followsOutput.set(isAtBottom);
+    if (isAtBottom && !wasFollowing) this.scheduleScroll();
+  }
+
+  protected scrollToLatest(): void {
+    this.followsOutput.set(true);
+    this.scheduleScroll();
   }
 
   protected retry(messageId: string): void {
@@ -79,10 +87,19 @@ export class ChatPage {
   }
 
   private scheduleScroll(): void {
-    cancelAnimationFrame(this.scrollFrame);
+    if (this.scrollFrame !== null) return;
     this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = null;
       const viewport = this.messageViewport?.nativeElement;
-      if (viewport && this.followsOutput()) viewport.scrollTop = viewport.scrollHeight;
+      if (!viewport || !this.followsOutput()) return;
+      const distanceFromBottom = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
+      if (distanceFromBottom > 0) {
+        viewport.scrollTop = viewport.scrollHeight;
+      }
     });
+  }
+
+  ngOnDestroy(): void {
+    if (this.scrollFrame !== null) cancelAnimationFrame(this.scrollFrame);
   }
 }
