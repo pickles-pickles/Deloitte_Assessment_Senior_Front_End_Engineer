@@ -59,6 +59,17 @@ test('keeps primary navigation and new conversation available on mobile', async 
   await expect(page.getByRole('textbox', { name: 'Message the agent' })).toBeVisible();
 });
 
+test('renders the chat response error state with a retry action', async ({ page }) => {
+  await page.goto('/chat?sample=error');
+
+  const errorPanel = page.getByRole('alert');
+  await expect(errorPanel.getByText("Couldn't generate a response", { exact: true })).toBeVisible();
+  await expect(errorPanel.getByText('Your message is still in the conversation. Try again to get a response.')).toBeVisible();
+  await expect(errorPanel).toHaveCSS('background-color', 'rgb(255, 241, 241)');
+  await expect(errorPanel).toHaveCSS('color', 'rgb(159, 45, 39)');
+  await expect(errorPanel.getByRole('button', { name: 'Retry response' })).toBeVisible();
+});
+
 test('scrolls the conversation when the mouse wheel is over a long chat bubble', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/chat?sample=typing');

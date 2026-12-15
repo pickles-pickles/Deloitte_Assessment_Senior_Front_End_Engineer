@@ -21,10 +21,18 @@
         @for (message of store.messages(); track message.id) {
           <article class="message-row" [class.from-user]="message.role === 'user'" [class.from-assistant]="message.role === 'assistant'">
             @if (message.role === 'assistant') { <span class="message-mark" aria-hidden="true">✦</span> }
-            <div class="message-content">
-              <p class="message-bubble" [class.error-bubble]="message.status === 'error'">{{ message.text }}@if (message.status === 'streaming') {<span class="typing-cursor" aria-hidden="true"></span>}</p>
+            <div class="message-content" [class.response-error]="message.status === 'error'">
               @if (message.status === 'error') {
-                <button class="text-action" type="button" (click)="retry(message.id)">Try again</button>
+                <div class="error-panel" role="alert">
+                  <div class="error-heading">
+                    <span class="error-icon" aria-hidden="true">!</span>
+                    <strong>Couldn't generate a response</strong>
+                  </div>
+                  <p>Your message is still in the conversation. Try again to get a response.</p>
+                  <button class="retry-button" type="button" (click)="retry(message.id)">Retry response</button>
+                </div>
+              } @else {
+                <p class="message-bubble">{{ message.text }}@if (message.status === 'streaming') {<span class="typing-cursor" aria-hidden="true"></span>}</p>
               }
             </div>
           </article>

@@ -45,7 +45,7 @@ export const ChatStore = signalStore(
           isStreaming: false,
         }))),
         catchError(() => {
-          const error = 'The response could not be completed. Try again.';
+          const error = "Couldn't generate a response";
           patchState(store, (state) => ({
             messages: state.messages.map((message) => message.id === responseId
               ? { ...message, text: error, status: 'error' }

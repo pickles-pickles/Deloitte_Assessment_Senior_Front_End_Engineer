@@ -33,7 +33,7 @@ describe('ChatStore', () => {
     store.sendPrompt('Try a report', 'error');
 
     expect(store.messages()[1].status).toBe('error');
-    expect(store.messages()[1].text).toContain('Try again');
+    expect(store.messages()[1].text).toBe("Couldn't generate a response");
     expect(store.error()).not.toBeNull();
     expect(store.isStreaming()).toBeFalse();
   });

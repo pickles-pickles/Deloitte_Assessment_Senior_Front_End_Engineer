@@ -85,11 +85,17 @@
 .from-user { justify-content: flex-end; }
 .message-mark { display: grid; width: 28px; aspect-ratio: 1; flex: 0 0 28px; place-items: center; border-radius: 9px; background: #eff1ff; color: var(--color-primary); }
 .message-content { max-width: min(82%, 620px); }
+.message-content.response-error { width: auto; max-width: none; flex: 1 1 auto; }
 .message-bubble { margin: 0; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: 5px 13px 13px; background: white; color: var(--color-text); font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .from-user .message-bubble { border-color: #e0e5ff; border-radius: 13px 5px 13px 13px; background: #e8ebff; }
-.error-bubble { border-color: #f0c4c0; background: #fff8f7; color: #8d302b; }
+.error-panel { padding: 18px 20px; border: 1px solid #f1c6c6; border-radius: 16px; background: #fff1f1; color: #9f2d27; }
+.error-heading { display: flex; align-items: center; gap: 11px; }
+.error-heading strong { font-size: 15px; font-weight: 700; }
+.error-icon { display: grid; width: 22px; height: 22px; flex: 0 0 22px; place-items: center; border: 2px solid currentColor; border-radius: 50%; font-size: 14px; font-weight: 700; line-height: 1; }
+.error-panel p { margin: 10px 0 16px 33px; font-size: 13px; line-height: 1.5; }
+.retry-button { min-height: 38px; margin-left: 33px; padding: 0 14px; border: 0; border-radius: 7px; background: #f8dada; color: #9f2d27; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.retry-button:hover { background: #f2cccc; }
 .typing-cursor { display: inline-block; width: 2px; height: 1em; margin-left: 2px; background: var(--color-primary); vertical-align: text-bottom; animation: blink 900ms steps(2, start) infinite; }
-.text-action { margin: 6px 0 0 2px; padding: 2px 0; border: 0; background: none; color: var(--color-primary); font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
 
 .jump-to-latest {
   position: absolute;

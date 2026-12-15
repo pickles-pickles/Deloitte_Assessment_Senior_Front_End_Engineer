@@ -14,6 +14,7 @@ describe('ChatPage auto-scroll', () => {
   let scrollTop: number;
   let scrollTopWrites: number;
   let animationFrames: FrameRequestCallback[];
+  let retryMessage: jasmine.Spy;
 
   const runAnimationFrames = (): void => {
     animationFrames.splice(0).forEach((callback) => callback(0));
@@ -29,11 +30,12 @@ describe('ChatPage auto-scroll', () => {
   beforeEach(async () => {
     messages = signal<readonly ChatMessage[]>([]);
     isStreaming = signal(false);
+    retryMessage = jasmine.createSpy('retryMessage');
     const store = {
       messages,
       isStreaming,
       sendPrompt: jasmine.createSpy('sendPrompt'),
-      retryMessage: jasmine.createSpy('retryMessage'),
+      retryMessage,
       reset: jasmine.createSpy('reset'),
     };
 
@@ -157,5 +159,20 @@ describe('ChatPage auto-scroll', () => {
     expect(fixture.nativeElement.querySelector('.jump-to-latest')).toBeNull();
     expect(scrollHeight - viewport.scrollTop - viewport.clientHeight).toBe(0);
     expect(fixture.nativeElement.querySelector('.jump-to-latest')).toBeNull();
+  });
+
+  it('renders the response error panel and retains retry behavior', () => {
+    messages.set([
+      userMessage,
+      { ...assistantMessage, text: "Couldn't generate a response", status: 'error' },
+    ]);
+    fixture.detectChanges();
+
+    const panel = fixture.nativeElement.querySelector('.error-panel') as HTMLElement;
+    expect(panel.textContent).toContain("Couldn't generate a response");
+    expect(panel.textContent).toContain('Your message is still in the conversation. Try again to get a response.');
+    const retryButton = panel.querySelector('.retry-button') as HTMLButtonElement;
+    retryButton.click();
+    expect(retryMessage).toHaveBeenCalledWith('assistant-1');
   });
 });
