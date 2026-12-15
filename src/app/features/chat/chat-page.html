@@ -32,7 +32,10 @@
                   <button class="retry-button" type="button" (click)="retry(message.id)">Retry response</button>
                 </div>
               } @else {
-                <p class="message-bubble">{{ message.text }}@if (message.status === 'streaming') {<span class="typing-cursor" aria-hidden="true"></span>}</p>
+                <p class="message-bubble">
+                  @if (message.role === 'user') { <span class="message-author">You</span> }
+                  {{ message.text }}@if (message.status === 'streaming') {<span class="typing-cursor" aria-hidden="true"></span>}
+                </p>
               }
             </div>
           </article>

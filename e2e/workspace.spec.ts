@@ -7,7 +7,9 @@ test('submits a prompt and navigates to agent skills', async ({ page }) => {
   await expect(sendButton).toBeEnabled();
   await sendButton.click();
 
-  await expect(page.getByText('Summarize the weekly report', { exact: true })).toBeVisible();
+  const userBubble = page.locator('.from-user .message-bubble');
+  await expect(userBubble.locator('.message-author')).toHaveText('You');
+  await expect(userBubble).toContainText('Summarize the weekly report');
   await expect(page.getByText(/Here is a concise starting point/)).toBeVisible({ timeout: 15_000 });
 
   await page.getByRole('link', { name: 'Agent skills', exact: true }).click();
@@ -67,7 +69,16 @@ test('renders the chat response error state with a retry action', async ({ page 
   await expect(errorPanel.getByText('Your message is still in the conversation. Try again to get a response.')).toBeVisible();
   await expect(errorPanel).toHaveCSS('background-color', 'rgb(255, 241, 241)');
   await expect(errorPanel).toHaveCSS('color', 'rgb(159, 45, 39)');
-  await expect(errorPanel.getByRole('button', { name: 'Retry response' })).toBeVisible();
+  const userBubble = page.locator('.from-user .message-bubble');
+  await expect(userBubble.locator('.message-author')).toHaveText('You');
+  await expect(userBubble).toHaveCSS('border-radius', '13px');
+  const retryButton = errorPanel.getByRole('button', { name: 'Retry response' });
+  await expect(retryButton).toBeVisible();
+  const retryBox = await retryButton.boundingBox();
+  const panelBox = await errorPanel.boundingBox();
+  expect(retryBox).not.toBeNull();
+  expect(panelBox).not.toBeNull();
+  expect(retryBox!.width).toBeGreaterThan(panelBox!.width * 0.8);
 });
 
 test('scrolls the conversation when the mouse wheel is over a long chat bubble', async ({ page }) => {

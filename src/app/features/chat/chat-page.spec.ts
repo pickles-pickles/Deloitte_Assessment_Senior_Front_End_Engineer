@@ -171,7 +171,11 @@ describe('ChatPage auto-scroll', () => {
     const panel = fixture.nativeElement.querySelector('.error-panel') as HTMLElement;
     expect(panel.textContent).toContain("Couldn't generate a response");
     expect(panel.textContent).toContain('Your message is still in the conversation. Try again to get a response.');
+    const userBubble = fixture.nativeElement.querySelector('.from-user .message-bubble') as HTMLElement;
+    expect(userBubble.querySelector('.message-author')?.textContent).toBe('You');
+    expect(getComputedStyle(userBubble).borderRadius).toBe('13px');
     const retryButton = panel.querySelector('.retry-button') as HTMLButtonElement;
+    expect(getComputedStyle(retryButton).width).not.toBe('0px');
     retryButton.click();
     expect(retryMessage).toHaveBeenCalledWith('assistant-1');
   });
