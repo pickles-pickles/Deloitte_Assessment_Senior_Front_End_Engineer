@@ -1,0 +1,50 @@
+<section class="chat-page" aria-label="Agent chat">
+  @if (store.messages().length === 0) {
+    <div class="empty-state">
+      <div class="assistant-mark" aria-hidden="true">✦</div>
+      <p class="eyebrow">AI assistant</p>
+      <h1>How can I help you?</h1>
+      <p class="intro">Ask a question, explore your data, or turn a rough idea into a plan. Start with a suggestion below.</p>
+      <div class="suggestions" aria-label="Suggested prompts">
+        @for (suggestion of suggestions; track suggestion.title) {
+          <button class="suggestion" type="button" (click)="submit(suggestion.title)">
+            <span class="suggestion-top"><span aria-hidden="true">{{ suggestion.icon }}</span><span aria-hidden="true">→</span></span>
+            <strong>{{ suggestion.title }}</strong>
+            <small>{{ suggestion.detail }}</small>
+          </button>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="conversation" #messageViewport (scroll)="updateScrollPosition($event)" aria-label="Conversation messages">
+      <div class="message-list">
+        @for (message of store.messages(); track message.id) {
+          <article class="message-row" [class.from-user]="message.role === 'user'" [class.from-assistant]="message.role === 'assistant'">
+            @if (message.role === 'assistant') { <span class="message-mark" aria-hidden="true">✦</span> }
+            <div class="message-content">
+              <p class="message-bubble" [class.error-bubble]="message.status === 'error'">{{ message.text }}@if (message.status === 'streaming') {<span class="typing-cursor" aria-hidden="true"></span>}</p>
+              @if (message.status === 'error') {
+                <button class="text-action" type="button" (click)="retry(message.id)">Try again</button>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+    @if (!followsOutput()) {
+      <button class="jump-to-latest" type="button" (click)="followsOutput.set(true)">↓ Latest response</button>
+    }
+  }
+
+  <div class="composer-area">
+    <form class="composer" (submit)="handleSubmit($event)">
+      <label class="visually-hidden" for="prompt-input">Message the agent</label>
+      <textarea id="prompt-input" [formControl]="prompt" rows="2" placeholder="Message the agent..." (input)="onPromptInput()" (keydown)="onKeydown($event)"></textarea>
+      <button class="send-button" type="submit" [disabled]="!hasPrompt() || store.isStreaming()" aria-label="Send message">
+        @if (store.isStreaming()) { <span class="spinner" aria-hidden="true"></span> } @else { <span aria-hidden="true">↑</span> }
+      </button>
+    </form>
+    <p class="disclaimer">Prototype · Simulated responses only. No data is sent or saved.</p>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite">{{ store.isStreaming() ? 'Agent is responding' : '' }}</p>
+</section>

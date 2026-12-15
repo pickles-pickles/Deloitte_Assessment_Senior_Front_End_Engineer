@@ -1,0 +1,39 @@
+<div class="workspace-shell">
+	<aside class="sidebar" aria-label="Workspace navigation">
+		<a class="brand" routerLink="/chat" aria-label="Agent Workspace home">
+			<span class="brand-mark" aria-hidden="true">✦</span>
+			<span><strong>Agent Workspace</strong><small>Enterprise AI</small></span>
+		</a>
+		<button class="new-conversation" type="button" (click)="startNewConversation()">
+			<span aria-hidden="true">＋</span> New conversation
+		</button>
+		<p class="nav-label">Workspace</p>
+		<nav class="primary-nav">
+			<a routerLink="/chat" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+				<span class="nav-icon" aria-hidden="true">◌</span> Chat
+			</a>
+			<a routerLink="/skills" routerLinkActive="active">
+				<span class="nav-icon" aria-hidden="true">☷</span> Agent skills
+			</a>
+			<a routerLink="/design" routerLinkActive="active">
+				<span class="nav-icon" aria-hidden="true">▦</span> Design system
+			</a>
+		</nav>
+		<div class="workspace-profile">
+			<span class="avatar" aria-hidden="true">AW</span>
+			<span><strong>Demo workspace</strong><small>Session only</small></span>
+		</div>
+	</aside>
+	<div class="app-column">
+		<header class="topbar">
+			<p class="breadcrumbs"><span>Workspace</span><span aria-hidden="true">/</span><strong>{{ pageTitle() }}</strong></p>
+			@if (pageTitle() === 'Chat') {
+				<a class="skills-shortcut" routerLink="/skills" aria-label="Manage active skills">
+					<span aria-hidden="true">☷</span><strong>{{ skills.activeCount() }} active skills</strong>
+				</a>
+			}
+		</header>
+		<main class="page-content"><router-outlet /></main>
+	</div>
+	<app-toast-host />
+</div>

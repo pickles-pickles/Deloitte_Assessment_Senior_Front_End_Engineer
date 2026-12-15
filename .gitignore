@@ -1,0 +1,10 @@
+agent-workspace/node_modules/
+agent-workspace/dist/
+agent-workspace/.angular/
+agent-workspace/coverage/
+agent-workspace/playwright-report/
+agent-workspace/test-results/
+node_modules/
+Deloitte_Assessment_Senior_Front_End_Engineer.pdf
+.DS_Store
+Thumbs.db

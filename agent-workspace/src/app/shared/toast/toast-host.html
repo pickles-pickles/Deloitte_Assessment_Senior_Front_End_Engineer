@@ -1,0 +1,9 @@
+@if (toast.message(); as message) {
+  <div class="toast" role="status" aria-live="polite">
+    <span>{{ message.text }}</span>
+    @if (message.action && message.actionLabel) {
+      <button type="button" (click)="message.action()">{{ message.actionLabel }}</button>
+    }
+    <button class="dismiss" type="button" aria-label="Dismiss notification" (click)="toast.dismiss()">×</button>
+  </div>
+}

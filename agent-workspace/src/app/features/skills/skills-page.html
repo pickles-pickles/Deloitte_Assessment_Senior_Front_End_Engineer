@@ -1,0 +1,48 @@
+<section class="feature-page skills-page">
+  <header class="page-heading">
+    <p class="eyebrow">Configuration</p>
+    <h1>Agent skills</h1>
+    <p>Choose which capabilities the agent can use, or add your own instructions.</p>
+  </header>
+
+  <div class="skills-layout">
+    <section class="panel available-panel" aria-labelledby="available-heading">
+      <header class="panel-heading">
+        <div><h2 id="available-heading">Available skills</h2><p>{{ store.activeCount() }} active of {{ store.skills().length }}</p></div>
+      </header>
+      <ul class="skill-list">
+        @for (skill of store.skills(); track skill.id; let index = $index) {
+          <li class="skill-row">
+            <div class="skill-copy"><h3>{{ skill.name }}</h3><p>{{ skill.description }}</p></div>
+            <label class="switch" [attr.aria-label]="'Use ' + skill.name">
+              <input type="checkbox" [formControl]="activeControls.at(index)" (change)="toggleSkill(skill, index)" />
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </li>
+        } @empty {
+          <li class="empty-list">No skills yet. Create one to give the agent extra guidance.</li>
+        }
+      </ul>
+    </section>
+
+    <section class="panel create-panel" aria-labelledby="create-heading">
+      <h2 id="create-heading">Create a skill</h2>
+      <form [formGroup]="createForm" (ngSubmit)="saveSkill()" novalidate>
+        <label for="skill-name">Skill name</label>
+        <input id="skill-name" type="text" formControlName="name" placeholder="e.g. Executive briefing" maxlength="60" />
+        @if (createForm.controls.name.touched && !createForm.controls.name.value.trim()) {
+          <small class="field-error">Enter a name for this skill.</small>
+        }
+        <label for="skill-instructions">Instructions</label>
+        <textarea id="skill-instructions" formControlName="instructions" rows="4" placeholder="Describe what the agent should do..." maxlength="1000"></textarea>
+        @if (createForm.controls.instructions.touched && !createForm.controls.instructions.value.trim()) {
+          <small class="field-error">Add instructions for the agent.</small>
+        }
+        <label class="failure-option"><input type="checkbox" formControlName="simulateFailure" /> Simulate a failed save</label>
+        <button class="primary-button save-button" type="submit" [disabled]="store.isSaving()">
+          @if (store.isSaving()) { <span class="small-spinner" aria-hidden="true"></span> Saving... } @else { <span aria-hidden="true">＋</span> Save skill }
+        </button>
+      </form>
+    </section>
+  </div>
+</section>

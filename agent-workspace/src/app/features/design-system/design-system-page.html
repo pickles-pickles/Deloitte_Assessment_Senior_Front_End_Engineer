@@ -1,0 +1,47 @@
+<section class="feature-page design-page">
+  <header class="page-heading">
+    <p class="eyebrow">Component library</p>
+    <h1>Design system</h1>
+    <p>Foundations, reusable patterns, and interaction states for Agent Workspace.</p>
+  </header>
+
+  <div class="design-grid">
+    <section class="panel tokens-panel" aria-labelledby="tokens-heading">
+      <h2 id="tokens-heading">Color tokens</h2>
+      <div class="swatches">
+        <div><span class="swatch primary-swatch"></span><strong>Primary</strong><small>#4f46e5</small></div>
+        <div><span class="swatch background-swatch"></span><strong>Background</strong><small>#f7f9fc</small></div>
+        <div><span class="swatch surface-swatch"></span><strong>Surface</strong><small>#ffffff</small></div>
+        <div><span class="swatch border-swatch"></span><strong>Border</strong><small>#e2e8f0</small></div>
+        <div><span class="swatch text-swatch"></span><strong>Text primary</strong><small>#101a2d</small></div>
+        <div><span class="swatch muted-swatch"></span><strong>Text secondary</strong><small>#64748b</small></div>
+      </div>
+    </section>
+
+    <section class="panel type-panel" aria-labelledby="type-heading">
+      <h2 id="type-heading">Typography &amp; shape</h2>
+      <p class="type-display">Display</p>
+      <p class="type-section">Section heading</p>
+      <p class="type-body">Body text · 16 px</p>
+      <p class="type-supporting">Supporting text · 14 px</p>
+      <p class="type-scale">Spacing: 4, 8, 12, 16, 24, 32 px<br>Corner radii: 6, 10, 16 px</p>
+    </section>
+
+    <section class="panel chat-components" aria-labelledby="components-heading">
+      <h2 id="components-heading">Chat components</h2>
+      <div class="demo-user">What changed this week?</div>
+      <div class="demo-agent">Here’s a summary of the sample report.</div>
+      <div class="demo-composer"><span>Message the agent...</span><button type="button" aria-label="Send message">↑</button></div>
+    </section>
+
+    <section class="panel states-panel" aria-labelledby="states-heading">
+      <h2 id="states-heading">Prototype states</h2>
+      <p>Open each state in the chat prototype.</p>
+      <div class="state-links">
+        <a routerLink="/chat" [queryParams]="{ sample: 'empty' }">Empty chat</a>
+        <a routerLink="/chat" [queryParams]="{ sample: 'typing' }">AI is typing</a>
+        <a routerLink="/chat" [queryParams]="{ sample: 'error' }">Response error</a>
+      </div>
+    </section>
+  </div>
+</section>
