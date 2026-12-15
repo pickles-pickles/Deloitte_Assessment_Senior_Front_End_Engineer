@@ -224,9 +224,10 @@
 }
 
 .retry-button {
-  display: block;
-  width: calc(100% - 33px);
+  display: inline-flex;
+  width: auto;
   min-height: 38px;
+  align-items: center;
   margin-left: 33px;
   padding: 0 14px;
   border: 1px solid #f0cdcd;
@@ -238,7 +239,6 @@
   font-weight: 700;
   text-align: left;
   cursor: pointer;
-  max-width: fit-content;
 }
 
 .retry-button:hover {

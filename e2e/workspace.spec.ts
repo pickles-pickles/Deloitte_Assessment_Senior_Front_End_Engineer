@@ -74,11 +74,12 @@ test('renders the chat response error state with a retry action', async ({ page 
   await expect(userBubble).toHaveCSS('border-radius', '13px');
   const retryButton = errorPanel.getByRole('button', { name: 'Retry response' });
   await expect(retryButton).toBeVisible();
+  await expect(retryButton).toHaveCSS('display', 'inline-flex');
   const retryBox = await retryButton.boundingBox();
   const panelBox = await errorPanel.boundingBox();
   expect(retryBox).not.toBeNull();
   expect(panelBox).not.toBeNull();
-  expect(retryBox!.width).toBeGreaterThan(panelBox!.width * 0.8);
+  expect(retryBox!.width).toBeLessThan(panelBox!.width * 0.4);
 });
 
 test('scrolls the conversation when the mouse wheel is over a long chat bubble', async ({ page }) => {
