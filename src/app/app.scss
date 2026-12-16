@@ -42,7 +42,16 @@
 	border-radius: 10px;
 	background: var(--color-primary);
 	color: white;
-	font-size: 19px;
+}
+
+.brand-mark .icon {
+	width: 20px;
+	height: 20px;
+}
+
+.new-conversation .icon {
+	width: 16px;
+	height: 16px;
 }
 
 .brand strong,
@@ -79,7 +88,6 @@
 
 .new-conversation:hover,
 .primary-button:hover { background: var(--color-primary-hover); }
-.new-conversation span { font-size: 18px; line-height: 1; }
 
 .nav-label {
 	margin: 0 var(--space-2) var(--space-2);
@@ -106,7 +114,8 @@
 
 .primary-nav a:hover { background: #f5f7ff; }
 .primary-nav a.active { border-color: var(--color-primary); background: #eef0ff; color: var(--color-primary); }
-.nav-icon { width: 15px; color: #55657e; font-size: 17px; line-height: 1; text-align: center; }
+.nav-icon { display: grid; width: 16px; place-items: center; color: #55657e; }
+.nav-icon .icon { width: 16px; height: 16px; }
 .active .nav-icon { color: var(--color-primary); }
 
 .workspace-profile {
@@ -161,7 +170,7 @@
 }
 
 .skills-shortcut:hover { border-color: var(--color-primary); }
-.skills-shortcut span { font-size: 16px; }
+.skills-shortcut .icon { width: 16px; height: 16px; }
 .page-content { display: flex; min-height: 0; flex: 1; overflow: auto; }
 
 @media (max-width: 680px) {
@@ -171,7 +180,7 @@
 	.brand { min-height: 36px; }
 	.brand-mark { width: 30px; }
 	.new-conversation { position: absolute; top: 10px; right: 12px; width: 36px; min-height: 36px; margin: 0; font-size: 0; }
-	.new-conversation span { font-size: 19px; }
+	.new-conversation .icon { width: 18px; height: 18px; }
 	.nav-label, .workspace-profile { display: none; }
 	.primary-nav { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; }
 	.primary-nav a { min-height: 34px; flex: 0 0 auto; padding: 0 9px; }

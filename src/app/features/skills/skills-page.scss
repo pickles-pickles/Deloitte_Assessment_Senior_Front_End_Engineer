@@ -37,7 +37,6 @@
 .primary-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: var(--space-2); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-small); background: var(--color-primary); color: white; font: inherit; font-size: var(--font-size-supporting); font-weight: 650; cursor: pointer; }
 .primary-button:disabled { background: #e3e8f0; color: #61728a; cursor: not-allowed; }
 .save-button { justify-self: start; }
-.save-button span { font-size: 17px; line-height: 1; }
 .small-spinner { width: 13px; height: 13px; border: 2px solid rgb(255 255 255 / 50%); border-top-color: white; border-radius: 50%; animation: spin 700ms linear infinite; }
 .empty-list { padding: var(--space-5) var(--space-4); color: var(--color-text-muted); font-size: var(--font-size-supporting); line-height: 1.5; }
 @keyframes spin { to { transform: rotate(360deg); } }

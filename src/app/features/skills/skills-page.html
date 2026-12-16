@@ -44,7 +44,10 @@
           type="submit"
           [disabled]="store.isSaving() || !createForm.controls.name.value.trim() || !createForm.controls.instructions.value.trim()"
         >
-          @if (store.isSaving()) { <span class="small-spinner" aria-hidden="true"></span> Saving... } @else { <span aria-hidden="true">＋</span> Save skill }
+          @if (store.isSaving()) { <span class="small-spinner" aria-hidden="true"></span> Saving... } @else {
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            Save skill
+          }
         </button>
         <app-toast-host />
       </form>

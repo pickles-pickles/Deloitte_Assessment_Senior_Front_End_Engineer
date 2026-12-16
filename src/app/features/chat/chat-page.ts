@@ -17,9 +17,9 @@ export class ChatPage implements OnDestroy {
   protected readonly hasPrompt = signal(false);
   protected readonly followsOutput = signal(true);
   protected readonly suggestions = [
-    { title: 'Summarize a report', detail: 'Pull out key takeaways', icon: '▤' },
-    { title: 'Analyze a trend', detail: 'Make sense of your data', icon: '▥' },
-    { title: 'Draft an action plan', detail: 'Turn ideas into next steps', icon: '☷' },
+    { title: 'Summarize a report', detail: 'Pull out key takeaways', icon: 'report' },
+    { title: 'Analyze a trend', detail: 'Make sense of your data', icon: 'chart' },
+    { title: 'Draft an action plan', detail: 'Turn ideas into next steps', icon: 'list' },
   ];
   @ViewChild('messageViewport') private messageViewport?: ElementRef<HTMLElement>;
   private scrollFrame: number | null = null;

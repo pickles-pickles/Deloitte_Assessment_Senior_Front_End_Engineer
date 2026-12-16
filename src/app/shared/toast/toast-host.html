@@ -10,6 +10,8 @@
     @if (message.action && message.actionLabel) {
       <button type="button" (click)="message.action()">{{ message.actionLabel }}</button>
     }
-    <button class="dismiss" type="button" aria-label="Dismiss notification" (click)="toast.dismiss()">×</button>
+    <button class="dismiss" type="button" aria-label="Dismiss notification" (click)="toast.dismiss()">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
   </div>
 }
