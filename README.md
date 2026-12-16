@@ -62,7 +62,7 @@ The supplied reference screens are included in the app documentation: [Chat](doc
 ### Scaling
 
 For multimodal input, keep the current message discriminant and add typed content parts such as text, image references, and audio metadata; upload binaries through a dedicated service and stream only progress/metadata through the chat store. For persistence and client caching, introduce a repository boundary behind the existing API services, use IndexedDB for bounded offline conversation snapshots, and reconcile versioned server records on reconnect. Keep transient token buffers separate from durable conversation records.
-Edge cases like those mentioned in the [Trade-offs and extension points](###Trade-offs-and-extension-points)
+Edge cases like those mentioned in the [Trade-offs and extension points](#trade-offs-and-extension-points)
 
 ## Run Locally
 
