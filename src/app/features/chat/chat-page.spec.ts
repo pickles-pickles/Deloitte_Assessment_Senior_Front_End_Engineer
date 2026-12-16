@@ -179,4 +179,17 @@ describe('ChatPage auto-scroll', () => {
     retryButton.click();
     expect(retryMessage).toHaveBeenCalledWith('assistant-1');
   });
+
+  it('shows the AI typing indicator only while the assistant response is streaming', () => {
+    const indicator = fixture.nativeElement.querySelector('.typing-indicator') as HTMLElement;
+    expect(indicator).not.toBeNull();
+    expect(indicator.getAttribute('role')).toBe('status');
+    expect(indicator.textContent).toContain('AI is typing...');
+    expect(indicator.querySelector('.typing-dots')?.textContent).toBe('•••');
+
+    messages.set([userMessage, { ...assistantMessage, status: 'complete' }]);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.typing-indicator')).toBeNull();
+  });
 });

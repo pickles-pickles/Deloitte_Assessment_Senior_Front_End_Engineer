@@ -255,6 +255,31 @@
   animation: blink 900ms steps(2, start) infinite;
 }
 
+.typing-indicator {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 0 15px;
+  border: 1px solid #d5dcff;
+  border-radius: 15px;
+  background: #f0f2ff;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.typing-sparkle {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.typing-dots {
+  margin-left: 1px;
+  animation: typing-dots 900ms ease-in-out infinite;
+}
+
 .jump-to-latest {
   position: absolute;
   bottom: 116px;
@@ -363,6 +388,17 @@
 @keyframes blink {
   to {
     visibility: hidden;
+  }
+}
+
+@keyframes typing-dots {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
   }
 }
 
