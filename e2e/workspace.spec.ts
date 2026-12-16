@@ -17,6 +17,23 @@ test('submits a prompt and navigates to agent skills', async ({ page }) => {
   await expect(page.getByText('2 active of 2')).toBeVisible();
 });
 
+test('supports keyboard navigation and Enter submission in the chat composer', async ({ page }) => {
+  await page.goto('/');
+
+  const prompt = page.getByRole('textbox', { name: 'Message the agent' });
+  const sendButton = page.getByRole('button', { name: 'Send message' });
+  await prompt.fill('Submit with the keyboard');
+  await prompt.focus();
+  await page.keyboard.press('Tab');
+  await expect(sendButton).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(prompt).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  await expect(page.locator('.from-user .message-bubble')).toContainText('Submit with the keyboard');
+  await expect(page.getByText(/Here is a concise starting point/)).toBeVisible({ timeout: 15_000 });
+});
+
 test('rolls back a failed optimistic skill save and can retry', async ({ page }) => {
   await page.goto('/skills');
   const saveButton = page.getByRole('button', { name: 'Save skill' });
