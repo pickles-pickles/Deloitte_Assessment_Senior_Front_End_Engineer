@@ -186,6 +186,7 @@ describe('ChatPage auto-scroll', () => {
     expect(indicator.getAttribute('role')).toBe('status');
     expect(indicator.textContent).toContain('AI is typing...');
     expect(indicator.querySelectorAll('.typing-dots span').length).toBe(3);
+    expect(fixture.nativeElement.querySelector('.from-assistant .message-author')?.textContent).toBe('AI assistant');
 
     messages.set([userMessage, { ...assistantMessage, status: 'complete' }]);
     fixture.detectChanges();
