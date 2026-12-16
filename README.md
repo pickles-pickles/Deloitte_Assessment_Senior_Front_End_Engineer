@@ -16,6 +16,18 @@ The supplied reference screens are included in the app documentation: [Chat](doc
 - Reactive Forms validate skill names and instructions; a `FormArray` backs the dynamic active-skill switches. Strict TypeScript and strict Angular template checking are enabled.
 - The visual system follows the supplied compact workspace layout: restrained indigo actions, cool neutral surfaces, compact navigation, and responsive stacking on narrow screens.
 
+## Commit Categories
+
+Every commit could use exactly one category as its prefix (`<category>: <summary>`). Choose the category that best describes the commit's primary purpose:
+
+- `build`: Build tooling, dependencies, packaging, or CI configuration.
+- `fix`: A bug fix.
+- `refactor`: Internal code restructuring without intended behavior changes.
+- `feat`: New user-facing functionality.
+- `test`: Adding or changing tests.
+- `doc`: Documentation changes.
+- `chore`: The wildcard category for work that does not fit any other category.
+
 ## Technical Design
 
 ### State and data flow
