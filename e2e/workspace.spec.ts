@@ -78,6 +78,18 @@ test('keeps primary navigation and new conversation available on mobile', async 
   await expect(page.getByRole('textbox', { name: 'Message the agent' })).toBeVisible();
 });
 
+test('applies the design-system typography scale to the skills page', async ({ page }) => {
+  await page.goto('/skills');
+
+  await expect(page.locator('.skill-copy h3').first()).toHaveCSS('font-size', '16px');
+  await expect(page.locator('.skill-copy p').first()).toHaveCSS('font-size', '14px');
+  await expect(page.getByLabel('Skill name')).toHaveCSS('font-size', '16px');
+
+  await page.goto('/design');
+  await expect(page.locator('.type-body')).toHaveCSS('font-size', '16px');
+  await expect(page.locator('.type-supporting')).toHaveCSS('font-size', '14px');
+});
+
 test('renders the chat response error state with a retry action', async ({ page }) => {
   await page.goto('/chat?sample=error');
 

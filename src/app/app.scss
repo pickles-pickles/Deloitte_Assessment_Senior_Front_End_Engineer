@@ -19,7 +19,7 @@
 	height: 100dvh;
 	min-height: 520px;
 	flex-direction: column;
-	padding: 18px 14px 14px;
+	padding: var(--space-4) var(--space-4) var(--space-3);
 	border-right: 1px solid var(--color-border);
 	background: var(--color-surface);
 }
@@ -27,7 +27,7 @@
 .brand {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: var(--space-2);
 	min-height: 42px;
 	padding: 0 4px;
 	color: var(--color-text);
@@ -51,13 +51,13 @@
 .workspace-profile small { display: block; }
 
 .brand strong,
-.workspace-profile strong { font-size: 12px; font-weight: 700; }
+.workspace-profile strong { font-size: var(--font-size-label); font-weight: 700; }
 
 .brand small,
 .workspace-profile small {
 	margin-top: 3px;
 	color: var(--color-text-muted);
-	font-size: 11px;
+	font-size: var(--font-size-supporting);
 }
 
 .new-conversation {
@@ -66,13 +66,13 @@
 	justify-content: center;
 	gap: 8px;
 	min-height: 38px;
-	margin: 20px 0 18px;
+	margin: var(--space-5) 0 var(--space-4);
 	border: 0;
-	border-radius: 7px;
+	border-radius: var(--radius-small);
 	background: var(--color-primary);
 	color: white;
 	font: inherit;
-	font-size: 12px;
+	font-size: var(--font-size-label);
 	font-weight: 650;
 	cursor: pointer;
 }
@@ -82,13 +82,13 @@
 .new-conversation span { font-size: 18px; line-height: 1; }
 
 .nav-label {
-	margin: 0 10px 7px;
+	margin: 0 var(--space-2) var(--space-2);
 	color: var(--color-text-muted);
-	font-size: 12px;
+	font-size: var(--font-size-supporting);
 	font-weight: 600;
 }
 
-.primary-nav { display: grid; gap: 3px; }
+.primary-nav { display: grid; gap: var(--space-1); }
 
 .primary-nav a {
 	display: flex;
@@ -97,9 +97,9 @@
 	min-height: 38px;
 	padding: 0 10px;
 	border: 1px solid transparent;
-	border-radius: 7px;
+	border-radius: var(--radius-small);
 	color: #23334d;
-	font-size: 12px;
+	font-size: var(--font-size-supporting);
 	font-weight: 550;
 	text-decoration: none;
 }
@@ -144,19 +144,19 @@
 	background: var(--color-surface);
 }
 
-.breadcrumbs { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--color-text-muted); font-size: 12px; }
+.breadcrumbs { display: flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--color-text-muted); font-size: var(--font-size-supporting); }
 .breadcrumbs strong { color: var(--color-text); font-weight: 650; }
 
 .skills-shortcut {
 	display: flex;
 	min-height: 36px;
 	align-items: center;
-	gap: 8px;
+	gap: var(--space-2);
 	padding: 0 12px;
 	border: 1px solid var(--color-border);
-	border-radius: 7px;
+	border-radius: var(--radius-small);
 	color: var(--color-text);
-	font-size: 11px;
+	font-size: var(--font-size-supporting);
 	text-decoration: none;
 }
 
